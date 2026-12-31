@@ -6,7 +6,7 @@ A real-time 3D engine for the browser, for people who know three.js. It has the 
 
 **[See the examples run](https://kleenpulse.github.io/azula-shader/)** · [Start](#start) · [Manual](docs/core.md) · [Against three.js](docs/speed.md)
 
-[![Hundreds of paper lanterns rise over a mountain lake in the evening, each of them a lamp](docs/lanterns.gif)](https://kleenpulse.github.io/azula-shader/lanterns/)
+<a href="https://kleenpulse.github.io/azula-shader/lanterns/"><img src="docs/lanterns.gif" width="100%" alt="Hundreds of paper lanterns rise over a mountain lake in the evening, each of them a lamp" /></a>
 
 _The example [`lanterns`](examples/lanterns): about 400 lamps that throw shadows and 2,900 things, drawn with 42 orders to the graphics card. Nothing in the scene says how to do that. A click on the picture opens it live._
 
@@ -41,10 +41,28 @@ All 443 names that `three` gives out are here. What is missing: WebXR, WebGPU, a
 
 They run in your browser when you click on them. Each is one folder in [examples/](examples).
 
-|                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [![Ten thousand hexagonal cells rise and fall in coloured waves](docs/honeycomb.gif)](https://kleenpulse.github.io/azula-shader/honeycomb/) **[Honeycomb](https://kleenpulse.github.io/azula-shader/honeycomb/)**: 10,000 cells, each a mesh with a material of its own. All of them move and change their colour in every picture. 2 draw calls. [Code](examples/honeycomb) | [![Cars with bright lamps drive through a dark city, and the shadows of the houses turn with them](docs/city.gif)](https://kleenpulse.github.io/azula-shader/city/) **[City at night](https://kleenpulse.github.io/azula-shader/city/)**: 200 cars drive through 1,600 houses, and each is a lamp that throws shadows to all sides. 3 draw calls. [Code](examples/city)          |
-| [![Five hundred figures in all colours of the rainbow dance in a wide circle](docs/dance.gif)](https://kleenpulse.github.io/azula-shader/dance/) **[Five hundred dancers](https://kleenpulse.github.io/azula-shader/dance/)**: 500 figures with 12 bones each and a colour for each of them. 3 draw calls. [Code](examples/dance)                                            | [![Orange fires in a dark round hall turn blue, mirrored in a floor of black stone](docs/blue-fire.gif)](https://kleenpulse.github.io/azula-shader/blue-fire/) **[Blue fire](https://kleenpulse.github.io/azula-shader/blue-fire/)**: a show in five beats. Nothing is loaded for it: every stone, flame and spark is worked out while the page runs. [Code](examples/blue-fire) |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kleenpulse.github.io/azula-shader/honeycomb/"><img src="docs/honeycomb.gif" width="100%" alt="Ten thousand hexagonal cells rise and fall in waves" /></a><br />
+      <b><a href="https://kleenpulse.github.io/azula-shader/honeycomb/">Honeycomb</a></b>: 10,000 cells, each a mesh with a material of its own. All of them move and change their colour in every picture. 2 draw calls. <a href="examples/honeycomb">Code</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://kleenpulse.github.io/azula-shader/city/"><img src="docs/city.gif" width="100%" alt="Cars with bright lamps drive through a dark city, and the shadows of the houses turn with them" /></a><br />
+      <b><a href="https://kleenpulse.github.io/azula-shader/city/">City at night</a></b>: 200 cars drive through 1,600 houses, and each is a lamp that throws shadows to all sides. 3 draw calls. <a href="examples/city">Code</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kleenpulse.github.io/azula-shader/dance/"><img src="docs/dance.gif" width="100%" alt="Five hundred figures in all colours of the rainbow dance in a wide circle" /></a><br />
+      <b><a href="https://kleenpulse.github.io/azula-shader/dance/">Five hundred dancers</a></b>: 500 figures with 12 bones each and a colour for each of them. 3 draw calls. <a href="examples/dance">Code</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://kleenpulse.github.io/azula-shader/blue-fire/"><img src="docs/blue-fire.gif" width="100%" alt="Orange fires in a dark round hall turn blue, mirrored in a floor of black stone" /></a><br />
+      <b><a href="https://kleenpulse.github.io/azula-shader/blue-fire/">Blue fire</a></b>: a show in five beats. Nothing is loaded for it: every stone, flame and spark is worked out while the page runs. <a href="examples/blue-fire">Code</a>
+    </td>
+  </tr>
+</table>
 
 The smallest one is [`first-thing`](examples/first-thing/main.ts): a knot in the sun, in 50 lines.
 
