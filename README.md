@@ -18,9 +18,9 @@ three.js is older, larger and known to everybody, and often it is the right choi
 - **There can be as many point lamps as you like**, and all of them can throw shadows.
 - **A film pipeline and a story clock are part of it**, and a show can be saved as an MP4.
 
-![The same wood on both engines, side by side: three.js shows 32 pictures a second with 9,846 draw calls, Azula.shader 60 with one](docs/duel.jpg)
+![The same wood on both engines, side by side: three.js stutters at 9 pictures a second with 39,662 draw calls, Azula.shader runs at 60 with one](docs/wood.gif)
 
-_3,000 trees in a low sun with shadows up to the horizon, drawn by both engines from the same code. On the left three.js r188 shows 32 pictures a second, and each keeps the page busy for 30.3 ms. On the right Azula.shader shows 60, the most that this screen can show, and each takes 0.8 ms. [How this was measured](docs/speed.md#side-by-side)._
+_10,000 trees in a low sun with shadows up to the horizon, drawn by both engines from the same code. Every mark below them is a picture that arrived. three.js r188 shows about 9 a second, and each keeps the page busy for 113 ms. Azula.shader shows 60, the most that this screen can show, and each takes 1.4 ms. [How this was filmed](docs/speed.md#the-film-in-the-readme)._
 
 | The same scene on both, 1920 × 1080                   | Azula.shader     | three.js r188           |
 | ----------------------------------------------------- | ---------------- | ----------------------- |

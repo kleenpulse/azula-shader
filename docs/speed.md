@@ -92,6 +92,17 @@ There are buttons for all 16 races and a slider for how many things there are. A
 
 When an engine draws nothing, the page says so. With point lamps that throw shadows this happens to three.js after a few dozen, because every lamp takes room in its shader.
 
+### The film in the README
+
+It shows `wood` with 10,000 trees, which are 20,000 meshes. Each engine had a canvas of 800 × 540 to itself. They ran in turns, seven times each, for four seconds at a time. What was written down is when each picture arrived on the screen, and which moment it showed. Later the same moments were drawn once more and put into a film of 50 pictures a second. There each of them stands from when it had arrived until the next one came.
+
+Other programs were at work on the computer as well, so the best run of each engine is the one in the film.
+
+|               | Pictures a second                     | Script | Calls  |
+| ------------- | ------------------------------------- | ------ | ------ |
+| three.js r188 | 8.6, and 6.4 to 8.1 in the other runs | 113 ms | 39,662 |
+| Azula.shader  | 60 in every run                       | 1.4 ms | 1      |
+
 ## How much a page has to load
 
 A bundler leaves out what a page does not use. This is what stays of a page with one box in the sun, made small by `bun build`:
