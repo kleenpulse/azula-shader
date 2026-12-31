@@ -124,7 +124,8 @@ export default {
       [1920, 1080],
       [1900, 1072],
     ] as const) {
-      const blob = await film({ beats: beats(false), scenes: { wall }, width: wide, height: high, fps: 10, wait: 1.5 });
+      // Only one picture is looked at, and without a graphics card each of them takes more than a second.
+      const blob = await film({ beats: beats(false), scenes: { wall }, width: wide, height: high, fps: 4, wait: 1.5 });
       await watch(
         blob,
         async (at) => {
