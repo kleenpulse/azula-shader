@@ -107,6 +107,9 @@ export function stage(T: Engine, make: Make): { scene: Azula.Scene; camera: Azul
 /** Three points on the ball and three on the box. */
 export const POINTS = [[14, 38], [24, 46], [26, 24], [44, 34], [50, 24], [40, 20]] as const; // prettier-ignore
 
+/** One point of this one lies where two colours of the room run into each other. There three.js itself is 5 apart from one card to another. */
+const BLURRED = "a flat colour that mirrors a room";
+
 const checks: Checks = {};
 for (const [name, make] of Object.entries(SURFACES))
   checks[`${name} looks as it does in three.js`] = ({ canvas }) => {
@@ -114,7 +117,7 @@ for (const [name, make] of Object.entries(SURFACES))
     const { scene, camera } = stage(Azula, make);
     renderer.render(scene, camera);
     const colours = POINTS.map(([x, y]) => pixel(renderer.getContext() as WebGL2RenderingContext, x, y).slice(0, 3));
-    near(colours.flat(), COLOURS[name]!, 2, name);
+    near(colours.flat(), COLOURS[name]!, name === BLURRED ? 5 : 2, name);
   };
 
 /** Many things, each with numbers of its own. `alone` has every one of them drawn by itself, so none of them looks anything up in a table. */

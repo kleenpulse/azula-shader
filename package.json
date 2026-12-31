@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "A real-time 3D engine for the browser with the names of three.js. Write one Mesh for each thing: 10,000 of them are one draw call. Any number of lamps with shadows, a film pipeline and MP4 export, on plain WebGL2, with no dependencies.",
+  "license": "MIT",
   "keywords": [
     "webgl",
     "webgl2",
@@ -32,6 +33,7 @@
   "scripts": {
     "dev": "bun tools/dev.ts",
     "test": "bun test --timeout 30000",
+    "gpu": "bun tests/gpu/browser.ts",
     "check": "bun check",
     "format": "bun fmt",
     "build": "bun tools/build.ts",

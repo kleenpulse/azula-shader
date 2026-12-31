@@ -2,7 +2,7 @@
 
 Faults, questions and numbers from other computers are welcome as [issues](https://github.com/kleenpulse/azula-shader/issues). The quickest help of all: open [the checks](https://kleenpulse.github.io/azula-shader/checks/) on a Mac or a phone, which nobody has done yet, and report what they say. For anything larger than a repair, please open an issue before you write code, so that nobody works for nothing.
 
-As long as the project has [no licence](README.md#licence), please say in your pull request that it may be published under the one it will get.
+The project stands under the [MIT licence](LICENSE), and so will what you add to it.
 
 ## Working on it
 
@@ -15,7 +15,7 @@ bun run check        # the types
 bun run format       # the layout
 ```
 
-Then open `/_gpu/` on the dev server. These are the checks on the graphics card, and all of them should pass. CI cannot run them, because its computers have no card. So say in the pull request with which browser and card you did.
+Then open `/_gpu/` on the dev server. These are the checks on the graphics card, and all of them should pass. CI runs them too (`bun run gpu`), but its computers have no card: Chrome draws in software there. So say in the pull request with which browser and card you did.
 
 ## House rules
 

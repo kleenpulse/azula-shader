@@ -1,5 +1,10 @@
 # Changes
 
+## Not released yet
+
+- **The licence is MIT**, the same as that of three.js.
+- CI runs the checks on the graphics card in a Chrome that draws in software. `bun run gpu` does it on your computer.
+
 ## 0.1.0
 
 The first public version.

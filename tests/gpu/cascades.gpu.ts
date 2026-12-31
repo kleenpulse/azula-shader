@@ -20,7 +20,8 @@ function world(cascades: number, distance: number): World {
   camera.lookAt(0, 0.5, -12);
   const roll = dice(11);
   const material = new Azula.MeshLambertMaterial();
-  const ground = new Azula.Mesh(new Azula.PlaneGeometry(2000, 2000), material);
+  // In pieces, because a card that draws in software loses the last digits across a triangle that is two kilometres long.
+  const ground = new Azula.Mesh(new Azula.PlaneGeometry(2000, 2000, 20, 20), material);
   ground.rotation.x = -Math.PI / 2;
   const things: Azula.Mesh[] = [ground];
   const shapes = [new Azula.BoxGeometry(1, 1, 1), new Azula.CylinderGeometry(0.5, 0.5, 1, 12)];

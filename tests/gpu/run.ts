@@ -1,6 +1,7 @@
 /**
  * Runs the checks of every `*.gpu.ts` file beside it in a real WebGL2 context, one after the other: start `bun run dev` and open
  * /_gpu/, or /_gpu/?only=shadow for those whose file or name has this word in it, or one of several with commas between them.
+ * Each of them may take 20 seconds, or as many as ?patience= says.
  * `window.finished` gives the results as soon as all have run; from then on they are in `window.results` as well.
  */
 import { run, type Checks, type Result } from "./frame.ts";
@@ -12,7 +13,9 @@ declare global {
   }
 }
 
-const only = (new URLSearchParams(location.search).get("only")?.toLowerCase() ?? "").split(",");
+const asked = new URLSearchParams(location.search);
+const only = (asked.get("only")?.toLowerCase() ?? "").split(",");
+const patience = Number(asked.get("patience")) * 1000 || undefined;
 const heading = document.querySelector("h1")!;
 const rows = document.querySelector("ol")!;
 /** Lets the page be drawn. A timer would do, but a page in the background gets only one a second. */
@@ -66,7 +69,7 @@ async function all(): Promise<Result[]> {
       heading.textContent = `Running check ${results.length + 1}`;
       await breath();
       const since = performance.now();
-      const message = await run(check, Object.assign(document.createElement("canvas"), { width: 64, height: 64 }));
+      const message = await run(check, Object.assign(document.createElement("canvas"), { width: 64, height: 64 }), patience);
       const result = { file, name, pass: message === null, message: message ?? "", ms: performance.now() - since };
       results.push(result);
       show(result);

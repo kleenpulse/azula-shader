@@ -219,6 +219,15 @@ declare module "bun" {
     scanImports(code: string): { readonly path: string }[];
   }
 
+  /** A page in a browser that nobody sees. */
+  export class WebView {
+    constructor(options: { width?: number; height?: number; backend: { type: "chrome"; url: false; argv?: string[] } });
+    navigate(url: string): Promise<void>;
+    /** Takes one expression and waits for its promise. */
+    evaluate<T>(script: string): Promise<T>;
+    close(): void;
+  }
+
   export function build(options: BuildConfig): Promise<BuildOutput>;
   export function file(path: string): BunFile;
   export function gzipSync(data: string | Bytes, options?: { level?: number }): Uint8Array<ArrayBuffer>;

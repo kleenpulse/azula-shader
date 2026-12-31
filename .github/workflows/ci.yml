@@ -47,6 +47,20 @@ jobs:
           bun-version: ${{ env.BUN }}
       - run: bun run test --parallel
 
+  gpu:
+    name: Checks on the graphics card
+    # These computers have no card. The Chrome that they come with draws in software.
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ env.BUN }}
+      - run: bun run gpu
+
   site:
     name: Examples
     runs-on: ubuntu-latest
@@ -66,7 +80,7 @@ jobs:
 
   pages:
     name: Put the examples online
-    needs: [code, tests, site]
+    needs: [code, tests, gpu, site]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -82,7 +96,7 @@ jobs:
 
   release:
     name: Release
-    needs: [code, tests, site]
+    needs: [code, tests, gpu, site]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     timeout-minutes: 5

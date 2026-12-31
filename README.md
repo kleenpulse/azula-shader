@@ -154,7 +154,7 @@ bun run dev          # the examples on http://127.0.0.1:4300. The page reloads i
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `bun run dev`                             | the examples. `--dist` runs them on the finished file, `--dist --min` on the small one, `PORT=…` chooses the port            |
 | `bun run test`                            | more than 2,100 tests, without a browser                                                                                     |
-| `/_gpu/` on the dev server                | about 160 checks on the graphics card itself. They need a browser and a card, so CI leaves them out                          |
+| `/_gpu/` on the dev server                | about 160 checks on the graphics card itself. `bun run gpu` runs them unseen, in a Chrome that draws in software             |
 | `bun run dev --against <folder of three>` | `/_versus/` races the two engines, `/_versus/duel.html` shows them side by side, `/_versus/addons.html` compares the add-ons |
 | `bun run check`                           | the types                                                                                                                    |
 | `bun run format`                          | the layout of the code                                                                                                       |
@@ -189,8 +189,8 @@ The renderer was held against three.js r188, number by number and picture by pic
 
 The checks in `tests/gpu/` do not need three.js. They ask questions that have an answer: a white thing in a world of one brightness must be invisible, a lamp at twice the distance must give a quarter of the light.
 
-They pass in Chrome on Windows. Firefox 155 and WebKit 27.2, the engine of Safari, have been tried there too. Nobody has tried a Mac or a phone yet. [This page](https://kleenpulse.github.io/azula-shader/checks/) runs the same checks on whatever device you open it with, and at the end it offers to report the result.
+They pass in Chrome on Windows, and CI runs them for every change in a Chrome that draws in software. Firefox 155 and WebKit 27.2, the engine of Safari, have been tried there too. Nobody has tried a Mac or a phone yet. [This page](https://kleenpulse.github.io/azula-shader/checks/) runs the same checks on whatever device you open it with, and at the end it offers to report the result.
 
 ## Licence
 
-None has been chosen yet, so for now all rights are reserved. You can read the code and try it. Before you use it in a work of your own, please [ask](https://github.com/kleenpulse/azula-shader/issues). [NOTICE.md](NOTICE.md) names the work of others that this one stands on.
+[MIT](LICENSE), like three.js. [NOTICE.md](NOTICE.md) names the work of others that this one stands on.
