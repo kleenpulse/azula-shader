@@ -19,6 +19,11 @@ const PROJECT: Record<string, string> = {
   "examples/lanterns/index.html": page("Lanterns"),
   "examples/lanterns/main.ts": 'import { greet } from "../../index.ts";\ndocument.title = greet("lanterns");',
   "examples/no-page/notes.txt": "no example",
+  "tests/gpu/index.html": `${page("Checks").replace("./main.ts", "./run.ts").replace("<body>", "<body><ol></ol>")}`,
+  "tests/gpu/run.ts": 'document.title = "Running";',
+  "tests/gpu/shade.gpu.ts": 'import { greet } from "../../index.ts";\nexport default { shade: () => greet("shade") };',
+  "tests/gpu/glass.gpu.ts": 'import { greet } from "../../index.ts";\nexport default { glass: () => greet("glass") };',
+  "tests/gpu/helper.ts": "export const helper = 1;",
   "docs/walls.jpg": "a picture of walls",
   "docs/front.jpg": "a picture of everything",
 };
@@ -34,7 +39,7 @@ afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 test("every example gets a page of its own, and what was there before is gone", () => {
   expect(names).toEqual(["lanterns", "walls"]);
-  expect(readdirSync(join(root, "site")).sort()).toEqual(["index.html", "lanterns", "pictures", "walls"]);
+  expect(readdirSync(join(root, "site")).sort()).toEqual(["checks", "index.html", "lanterns", "pictures", "walls"]);
   for (const name of names) {
     const script = /src="\.\/([^"]+\.js)"/.exec(made(`${name}/index.html`))?.[1];
     expect(made(`${name}/${script}`)).toContain("Hello");
@@ -52,8 +57,17 @@ test("the front page shows them with their pictures and words, and says where th
   expect(front).not.toMatch(/\{\w+\}/);
 });
 
+test("the checks on the graphics card are there as well, with a way to report what came out", async () => {
+  expect(JSON.parse(made("checks/checks.json"))).toEqual(["glass.gpu.js", "shade.gpu.js"]);
+  for (const name of ["glass", "shade"]) {
+    const { default: checks } = (await import(join(root, "site/checks", `${name}.gpu.js`))) as { default: Record<string, () => string> };
+    expect(checks[name]!()).toBe(`Hello ${name}`);
+  }
+  expect(made("checks/index.html")).toMatch(new RegExp(`<a id="tell" href="${HOST}/issues/new" hidden>[^<]+</a></p><ol></ol>`));
+});
+
 test("nothing on it asks for the root of its host, and no file is missing", () => {
-  for (const path of ["index.html", "walls/index.html", "lanterns/index.html"]) {
+  for (const path of ["index.html", "walls/index.html", "lanterns/index.html", "checks/index.html"]) {
     const own = [...made(path).matchAll(/(?:src|href)="([^"#]+)"|url\("([^"]+)"\)/g)].map((found) => found[1] ?? found[2]!).filter((to) => !to.includes("://"));
     expect(own.length, path).toBeGreaterThan(1);
     for (const to of own) {

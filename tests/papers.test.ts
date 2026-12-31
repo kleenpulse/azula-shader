@@ -25,7 +25,7 @@ const links = (text: string) =>
 function wrong(path: string, to: string): string | undefined {
   if (to.startsWith(homepage)) {
     const page = to.slice(homepage.length).split("/")[0]!;
-    return !page || page === "library" || there(`examples/${page}/index.html`) ? undefined : `${to} is no example`;
+    return !page || page === "library" || page === "checks" || there(`examples/${page}/index.html`) ? undefined : `${to} is no example`;
   }
   if (/^\w+:/.test(to)) return undefined;
   const [file, heading] = to.split("#") as [string, string?];

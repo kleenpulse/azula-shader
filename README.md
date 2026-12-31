@@ -189,7 +189,7 @@ The renderer was held against three.js r188, number by number and picture by pic
 
 The checks in `tests/gpu/` do not need three.js. They ask questions that have an answer: a white thing in a world of one brightness must be invisible, a lamp at twice the distance must give a quarter of the light.
 
-They pass in Chrome on Windows. Firefox 155 and WebKit 27.2, the engine of Safari, have been tried there too. Nobody has tried a Mac or a phone yet. If you do, please [say how it went](https://github.com/kleenpulse/azula-shader/issues).
+They pass in Chrome on Windows. Firefox 155 and WebKit 27.2, the engine of Safari, have been tried there too. Nobody has tried a Mac or a phone yet. [This page](https://kleenpulse.github.io/azula-shader/checks/) runs the same checks on whatever device you open it with, and at the end it offers to report the result.
 
 ## Licence
 

@@ -1,6 +1,7 @@
 /**
- * Writes all examples to site/ as pages that need no server of ours (`bun run site`), with a front page that shows them, and the finished
- * library beside them. Every address in it is relative, because on GitHub Pages it does not stand at the root of its host.
+ * Writes all examples to site/ as pages that need no server of ours (`bun run site`), with a front page that shows them. Beside them are
+ * the finished library and the checks on the graphics card, which everybody can run there on the computer or phone they have.
+ * Every address in it is relative, because on GitHub Pages it does not stand at the root of its host.
  */
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -29,6 +30,35 @@ function card(root: string, name: string, code: string): string {
       </article>`;
 }
 
+/** Builds the page in the folder `from`, and the scripts beside it that it asks for by name, into the folder `to`. */
+async function make(from: string, to: string, scripts: string[] = []): Promise<void> {
+  const made = await Bun.build({
+    entrypoints: ["index.html", ...scripts].map((name) => join(from, name)),
+    root: from,
+    outdir: to,
+    target: "browser",
+    splitting: true,
+    sourcemap: "linked",
+    minify: true,
+    throw: false,
+  });
+  if (!made.success) throw new Error(problems(made, from));
+  const page = join(to, "index.html");
+  await Bun.write(page, readFileSync(page, "utf8").replace("</title>", '</title><link rel="icon" href="../pictures/icon.svg">'));
+}
+
+/** The page of tests/gpu/, with a list of its files, and a link that takes the result to the place where faults are reported. */
+async function checks(root: string, out: string, code: string): Promise<void> {
+  const folder = join(root, "tests", "gpu");
+  const files = readdirSync(folder)
+    .filter((name) => name.endsWith(".gpu.ts"))
+    .sort();
+  await make(folder, out, files);
+  await Bun.write(join(out, "checks.json"), JSON.stringify(files.map((name) => name.replace(/ts$/, "js"))));
+  const page = join(out, "index.html");
+  await Bun.write(page, readFileSync(page, "utf8").replace("<ol>", `<p><a id="tell" href="${code}/issues/new" hidden>Report this result</a></p><ol>`));
+}
+
 /** Builds the site of the project in `root`. Gives the names of its examples in the order of the front page. */
 export async function site(root = join(import.meta.dir, ".."), out = join(root, "site")): Promise<string[]> {
   const { description, homepage, repository } = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
@@ -44,21 +74,12 @@ export async function site(root = join(import.meta.dir, ".."), out = join(root, 
 
   rmSync(out, { recursive: true, force: true });
   for (const name of names) {
-    const made = await Bun.build({
-      entrypoints: [join(root, "examples", name, "index.html")],
-      outdir: join(out, name),
-      target: "browser",
-      sourcemap: "linked",
-      minify: true,
-      throw: false,
-    });
-    if (!made.success) throw new Error(problems(made, root));
+    await make(join(root, "examples", name), join(out, name));
     // What an example loads while it runs, or has worked out before.
     for (const extra of ["assets", "baked"])
       if (existsSync(join(root, "examples", name, extra))) cpSync(join(root, "examples", name, extra), join(out, name, extra), { recursive: true });
-    const page = join(out, name, "index.html");
-    await Bun.write(page, readFileSync(page, "utf8").replace("</title>", '</title><link rel="icon" href="../pictures/icon.svg">'));
   }
+  if (existsSync(join(root, "tests", "gpu", "index.html"))) await checks(root, join(out, "checks"), code);
   for (const name of ["front", ...names]) {
     const picture = join(root, "docs", `${name}.jpg`);
     if (existsSync(picture)) await Bun.write(join(out, "pictures", `${name}.jpg`), Bun.file(picture));

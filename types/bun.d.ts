@@ -152,6 +152,8 @@ declare module "bun" {
     root?: string;
     target?: "browser" | "bun" | "node";
     sourcemap?: "none" | "linked" | "inline" | "external";
+    /** What several entry points share goes into files of its own. */
+    splitting?: boolean;
     minify?: boolean | { whitespace?: boolean; syntax?: boolean; identifiers?: boolean };
     naming?: string;
     external?: string[];

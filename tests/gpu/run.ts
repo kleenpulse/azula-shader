@@ -44,6 +44,19 @@ async function load(file: string): Promise<Checks> {
   }
 }
 
+/** Fills in the link that reports a result, where the page has one. Whoever follows it sees what they are about to send. */
+function report(results: Result[]): void {
+  const tell = document.querySelector<HTMLAnchorElement>("#tell");
+  if (!tell) return;
+  const gl = document.createElement("canvas").getContext("webgl2");
+  const card = gl?.getParameter(gl.getExtension("WEBGL_debug_renderer_info")?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER) as string | undefined;
+  const bad = results.filter(({ pass }) => !pass).map(({ name, file, message }) => `- ${name} (${file}): ${message.slice(0, 200)}`);
+  const body = [heading.textContent, `Browser: ${navigator.userAgent}`, `Graphics card: ${card ?? "none with WebGL2"}`, bad.join("\n")].join("\n\n");
+  // An address can only be so long.
+  tell.search = new URLSearchParams({ title: `Checks: ${heading.textContent}`, body: body.slice(0, 4000) }).toString();
+  tell.hidden = false;
+}
+
 async function all(): Promise<Result[]> {
   const results: Result[] = [];
   const files = (await (await fetch("checks.json")).json()) as string[];
@@ -61,6 +74,7 @@ async function all(): Promise<Result[]> {
   }
   const bad = results.filter((r) => !r.pass).length;
   heading.textContent = bad ? `${bad} of ${results.length} failed` : `All ${results.length} passed`;
+  report(results);
   window.results = results;
   return results;
 }

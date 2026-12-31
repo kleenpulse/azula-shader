@@ -1,6 +1,6 @@
 # Taking part
 
-Faults, questions and numbers from other computers are welcome as [issues](https://github.com/kleenpulse/azula-shader/issues). A Mac or a phone would be the first one. For anything larger than a repair, please open an issue before you write code, so that nobody works for nothing.
+Faults, questions and numbers from other computers are welcome as [issues](https://github.com/kleenpulse/azula-shader/issues). The quickest help of all: open [the checks](https://kleenpulse.github.io/azula-shader/checks/) on a Mac or a phone, which nobody has done yet, and report what they say. For anything larger than a repair, please open an issue before you write code, so that nobody works for nothing.
 
 As long as the project has [no licence](README.md#licence), please say in your pull request that it may be published under the one it will get.
 
