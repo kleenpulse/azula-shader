@@ -24,13 +24,22 @@
         color: inherit;
       }
       header {
+        --clear: 35%;
         display: grid;
         align-content: end;
         min-height: min(92vh, 56vw + 12rem);
         padding: clamp(1.4rem, 5vw, 5rem);
         background:
-          linear-gradient(#070b1600 35%, #070b16 97%),
+          linear-gradient(#070b1600 var(--clear), #070b16 97%),
           url("pictures/front.jpg") center / cover;
+        text-shadow: 0 0 1.2rem #070b16;
+      }
+      /* On a narrow screen the words cover most of the picture. */
+      @media (max-width: 45rem) {
+        header {
+          --clear: -25%;
+          min-height: min(92vh, 56vw + 21rem);
+        }
       }
       h1 {
         margin: 0;
