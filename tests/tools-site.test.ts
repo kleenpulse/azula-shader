@@ -57,6 +57,12 @@ test("the front page shows them with their pictures and words, and says where th
   expect(front).not.toMatch(/\{\w+\}/);
 });
 
+test("a link to it comes with a picture", () => {
+  const picture = /property="og:image" content="([^"]+)"/.exec(made("index.html"))![1]!;
+  expect(picture).toBe(`${HOST}/pictures/card.jpg`);
+  expect(existsSync(join(root, "site", picture.slice(HOST.length)))).toBeTrue();
+});
+
 test("the checks on the graphics card are there as well, with a way to report what came out", async () => {
   expect(JSON.parse(made("checks/checks.json"))).toEqual(["glass.gpu.js", "shade.gpu.js"]);
   for (const name of ["glass", "shade"]) {

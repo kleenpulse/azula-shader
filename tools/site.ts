@@ -84,6 +84,8 @@ export async function site(root = join(import.meta.dir, ".."), out = join(root, 
     const picture = join(root, "docs", `${name}.jpg`);
     if (existsSync(picture)) await Bun.write(join(out, "pictures", `${name}.jpg`), Bun.file(picture));
   }
+  // What a chat shows beside a link to the site.
+  await Bun.write(join(out, "pictures", "card.jpg"), Bun.file(join(import.meta.dir, "card.jpg")));
   await Bun.write(join(out, "pictures", "icon.svg"), ICON);
 
   const fill: Record<string, string> = {
