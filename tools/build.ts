@@ -62,11 +62,14 @@ export async function build(root = join(import.meta.dir, ".."), out = join(root,
   const files = new Map<string, string>();
   for (const f of [...(await make(false)), ...(await make(true))]) files.set(f.path.replaceAll("\\", "/").replace(/^\.\//, ""), await f.text());
 
-  // The map of the small one leads to the sources as they are: some of their lines were emptied, but none was taken out.
-  const map = JSON.parse(files.get(`${LIBRARY}.min.js.map`)!) as { sources: string[]; sourcesContent: string[] };
-  map.sources = map.sources.map((path) => relative(root, resolve(root, path)).replaceAll("\\", "/"));
-  map.sourcesContent = map.sources.map((path) => readFileSync(join(root, path), "utf8"));
-  files.set(`${LIBRARY}.min.js.map`, JSON.stringify(map));
+  for (const name of [`${LIBRARY}.js.map`, `${LIBRARY}.min.js.map`]) {
+    const map = JSON.parse(files.get(name)!) as { sources: string[]; sourcesContent: string[] };
+    // Bun counts these paths from the folder that it was started in. Here they count from the project.
+    map.sources = map.sources.map((path) => relative(root, resolve(path)).replaceAll("\\", "/"));
+    // For the small one some lines were emptied, but none was taken out, so its map can show the sources as they are.
+    map.sourcesContent = map.sources.map((path) => readFileSync(join(root, path), "utf8"));
+    files.set(name, JSON.stringify(map));
+  }
 
   const wrong = [...files].flatMap(([path, text]) => (path.endsWith(".map") ? [] : wants(path, text, files)));
   if (wrong.length) throw new Error(`The library does not stand alone.\n${wrong.join("\n")}`);

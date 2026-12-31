@@ -86,7 +86,7 @@ test.each(["azula.shader.js", "azula.shader.min.js"])("%s is one module that wor
   expect(text).toContain(`//# sourceMappingURL=${file}.map`);
   expect(reaches(file, text)).toEqual([]);
   const map = (await Bun.file(join(root, "dist", `${file}.map`)).json()) as { sources: string[]; sourcesContent: string[] };
-  expect(map.sources.some((s) => s.endsWith("core/shape.ts"))).toBe(true);
+  expect(map.sources.toSorted()).toEqual(["core/shape.ts", "core/size.ts"]);
   expect(map.sourcesContent.join()).toContain("// A comment.");
   // Comments in a shader are only words to a bundler. Whoever wants to read them has the other file.
   expect(text.includes("// Not for the card.")).toBe(file === "azula.shader.js");
