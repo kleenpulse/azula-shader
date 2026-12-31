@@ -1,0 +1,38 @@
+name: Something is wrong
+description: A picture that is not right, an error, or something that is slower than it should be
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      description: A picture says a lot. Add what the console says, if it says anything.
+    validations:
+      required: true
+  - type: textarea
+    id: scene
+    attributes:
+      label: The smallest scene that shows it
+      description: The one page in the README is a good start. A link to a page is fine too.
+      render: ts
+    validations:
+      required: true
+  - type: dropdown
+    id: three
+    attributes:
+      label: Is it right with three.js?
+      description: Most scenes run on both. Put three.js into the import and look.
+      options:
+        - I have not tried
+        - Yes, only here it is wrong
+        - No, it is the same there
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser, system and graphics card
+      description: chrome://gpu and about:support name the card.
+      placeholder: Chrome 159, Windows 11, GeForce RTX 3060
+    validations:
+      required: true

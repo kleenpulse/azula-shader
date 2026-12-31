@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An evening on a lake in five beats: 400 lamps that throw shadows and 2,900 things, in about 40 draw calls. Click to go on"
+    />
+    <title>Lanterns</title>
+    <style>
+      body {
+        margin: 0;
+        background: #03060c;
+      }
+      #count {
+        position: fixed;
+        right: 2.2vh;
+        bottom: 1.8vh;
+        margin: 0;
+        font:
+          1.5vh/1.5 "Segoe UI",
+          system-ui,
+          sans-serif;
+        text-align: right;
+        color: rgb(255 255 255 / 45%);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="count"></p>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

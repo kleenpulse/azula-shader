@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out/
+site/
+*.log
+.DS_Store
+/brag-output*/
+.firecrawl/

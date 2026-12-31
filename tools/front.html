@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Azula.shader</title>
+    <link rel="icon" href="pictures/icon.svg" />
+    <meta name="description" content="{what}" />
+    <meta property="og:title" content="Azula.shader" />
+    <meta property="og:description" content="{what}" />
+    <meta property="og:image" content="{home}pictures/front.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #070b16;
+        color: #e8ecf6;
+        font: 1.05rem/1.6 system-ui;
+      }
+      a {
+        color: inherit;
+      }
+      header {
+        display: grid;
+        align-content: end;
+        min-height: min(92vh, 56vw + 12rem);
+        padding: clamp(1.4rem, 5vw, 5rem);
+        background:
+          linear-gradient(#070b1600 35%, #070b16 97%),
+          url("pictures/front.jpg") center / cover;
+      }
+      h1 {
+        margin: 0;
+        font:
+          400 clamp(3rem, 9vw, 7.5rem)/1 Georgia,
+          serif;
+      }
+      header p {
+        max-width: 38rem;
+        margin: 1.4rem 0;
+        font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.8rem;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr));
+        gap: 3rem 2rem;
+        padding: clamp(1.4rem, 5vw, 5rem);
+      }
+      article img,
+      article div {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: #121a2e;
+        transition: opacity 0.2s;
+      }
+      article > a:hover img {
+        opacity: 0.82;
+      }
+      article > a {
+        text-decoration: none;
+      }
+      article > a:hover h2 {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+      }
+      h2 {
+        margin: 0.9rem 0 0.2rem;
+        font:
+          400 1.6rem/1.2 Georgia,
+          serif;
+      }
+      article p {
+        margin: 0 0 0.5rem;
+        color: #aab4ca;
+      }
+      article small {
+        color: #aab4ca;
+      }
+      :focus-visible {
+        outline: 2px solid #6fb1ff;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Azula.shader</h1>
+      <p>A 3D engine for the browser that stays fast when you write a scene the simple way: one mesh for each thing, one lamp for each light.</p>
+      <nav>
+        <a href="{code}">Code</a>
+        <a href="{code}#start">How to start</a>
+        <a href="{code}/blob/main/docs/core.md">Manual</a>
+        <a href="{code}/blob/main/docs/speed.md">Against three.js</a>
+      </nav>
+    </header>
+    <main>{examples}</main>
+  </body>
+</html>

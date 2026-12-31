@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="500 figures with 12 bones each and a colour for each of them, in one draw call" />
+    <title>Five hundred dancers</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #f1dfd0;
+      }
+      canvas {
+        display: block;
+      }
+      #count {
+        position: fixed;
+        right: 1.4rem;
+        top: 1.1rem;
+        margin: 0;
+        font: 0.85rem/1.5 system-ui;
+        color: rgb(60 30 40 / 75%);
+        text-shadow: 0 0 0.5rem #f1dfd0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="count"></p>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

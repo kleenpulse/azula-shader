@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Two engines, one scene</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: grid;
+        grid-template: auto 1fr auto / 1fr 1fr;
+        gap: 2px;
+        background: #05070b;
+        color: #e9edf5;
+        font: 15px/1.5 system-ui;
+      }
+      header,
+      footer {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem 1.6rem;
+        padding: 0.9rem 1.6rem;
+      }
+      h1 {
+        flex: 1;
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 500;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      input {
+        width: 16rem;
+        accent-color: #8fb8ff;
+      }
+      button {
+        padding: 0.3rem 0;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: none;
+        color: #a9b4c8;
+        font: inherit;
+        cursor: pointer;
+      }
+      button:hover,
+      button[aria-pressed="true"] {
+        color: #fff;
+        border-color: #8fb8ff;
+      }
+      section {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      section > canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.3;
+      }
+      section.on > canvas {
+        opacity: 1;
+      }
+      .say {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 5rem 1.6rem 1.2rem;
+        background: linear-gradient(transparent, #05070be0 45%);
+        font-variant-numeric: tabular-nums;
+      }
+      .say b {
+        display: block;
+        font-size: clamp(3rem, 8vw, 7rem);
+        font-weight: 300;
+        line-height: 1;
+      }
+      .say strong {
+        font-size: 1.15rem;
+        font-weight: 500;
+      }
+      .say canvas {
+        display: block;
+        width: 100%;
+        height: 44px;
+        margin-top: 0.7rem;
+      }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "/_other/build/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1></h1>
+      <label>how many <input type="range" /> <output></output></label>
+    </header>
+    <footer></footer>
+    <script type="module" src="./duel.ts"></script>
+  </body>
+</html>

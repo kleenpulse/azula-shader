@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.jpg binary
+# GitHub leaves these out of the archives it makes, and an installer takes such an archive. A still of the same name is in it.
+*.gif binary export-ignore

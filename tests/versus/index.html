@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>A race between two engines</title>
+    <style>
+      body {
+        margin: 2em;
+        font: 16px/1.6 system-ui;
+      }
+      table {
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        padding: 0.3em 1em;
+        border-bottom: 1px solid #ddd;
+        text-align: right;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      iframe {
+        width: 960px;
+        height: 540px;
+        border: 0;
+      }
+      canvas {
+        display: block;
+        width: 960px;
+        height: 540px;
+      }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "/_other/build/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <script type="module" src="./run.ts"></script>
+  </body>
+</html>

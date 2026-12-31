@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Add-ons of another engine on this one</title>
+    <style>
+      body {
+        margin: 2em;
+        font: 16px/1.6 system-ui;
+      }
+      td,
+      th {
+        padding: 0.2em 1em 0.2em 0;
+        text-align: left;
+        vertical-align: top;
+      }
+      canvas {
+        width: 320px;
+        height: 180px;
+      }
+      iframe {
+        width: 640px;
+        height: 360px;
+        border: 0;
+      }
+    </style>
+    <script>
+      // Which engine is meant by the bare name that the add-ons import has to be said before any of them is loaded.
+      const asked = new URLSearchParams(location.search);
+      const other = asked.get("other");
+      if (asked.has("engine")) {
+        const map = document.createElement("script");
+        map.type = "importmap";
+        map.textContent = JSON.stringify({
+          imports: { three: asked.get("engine") === "azula" ? "/_versus/engine.ts" : `/_other/${other}`, "three/addons/": "/_other/examples/jsm/" },
+        });
+        document.head.append(map);
+      }
+    </script>
+  </head>
+  <body>
+    <script type="module" src="./addons.ts"></script>
+  </body>
+</html>
